@@ -85,7 +85,7 @@ L = {
    made_h="Hogyan készült ez az oldal",
    made="A bal hasáb és a „Dani” jelölésű részek Molnár Dániel Ders szövegei, változtatás nélkül; a 05-ös résznél a „tegnap” helyett a dátum áll. A jobb hasábot és a „Claude” jelölésű részeket Claude (Anthropic) írta, Claude Opus 5.5 modellel, Dani kérésére. A témák szerinti párosítást és a témacímeket Claude javasolta, Dani jóváhagyta. A kimásolható szabály szövege nem számít bele a számokba.",
    older_h="Korábbi írások", older_none="Még nincs korábbi írás.",
-   foot_l="© Molnár Dániel Ders", foot_r="nincs süti, nincs követés · minden írásban jelölve: ember / MI",
+   foot_l="© Molnár Dániel Ders", src="forráskód a GitHubon", foot_r="nincs süti, nincs követés · minden írásban jelölve: ember / MI",
    other=("/en/correspondence/", "English version →"),
  ),
  "en": dict(lang="en", brand="molnár_dániel_ders", nav=[("/", "writing (HU)"), ("/en/correspondence/", "English")],
@@ -111,7 +111,7 @@ L = {
    made_h="How this page was made",
    made="The original page is in Hungarian. The left column is Dániel Ders Molnár's text, translated into English by Claude (Anthropic, Claude Opus 5.5); Dani does not speak English, so the translation was not checked by him word for word. The right column was written by Claude in Hungarian and translated by Claude. The character counts refer to the Hungarian original.",
    older_h="Earlier writing", older_none="No earlier posts yet.",
-   foot_l="© Dániel Ders Molnár", foot_r="no cookies, no tracking · every post marks human / AI",
+   foot_l="© Dániel Ders Molnár", src="source on GitHub", foot_r="no cookies, no tracking · every post marks human / AI",
    other=("/levelezes/", "Magyar változat →"),
  ),
 }
@@ -195,7 +195,7 @@ def page(l, path, body, title, desc, canonical, alt=None):
 <header class="site-head"><a class="brand" href="/">{E(l["brand"])}</a><nav aria-label="{"Fő menü" if l["lang"]=="hu" else "Main"}">{nav}</nav></header>
 <main id="main">{body}</main>
 <section class="older" aria-labelledby="older"><h2 id="older" class="mono" style="margin:0;font-size:13px">{E(l["older_h"])}</h2><p class="mono" style="margin:0;font-size:13px;color:var(--muted)">{E(l["older_none"])}</p></section>
-<footer class="site-foot"><span>{E(l["foot_l"])}</span><span>{E(l["foot_r"])}</span></footer>
+<footer class="site-foot"><span>{E(l["foot_l"])} · <a href="https://github.com/molnardanielders/molnardanielders.hu" rel="noopener">{E(l["src"])}</a></span><span>{E(l["foot_r"])}</span></footer>
 </div>
 </body>
 </html>
