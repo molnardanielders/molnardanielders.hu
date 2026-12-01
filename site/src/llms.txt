@@ -1,0 +1,26 @@
+# molnardanielders.hu
+
+> Molnár Dániel Ders (in English: Dániel Ders Molnár) personal site and work log. Every post marks which text a human wrote and which an AI (Claude, by Anthropic) wrote: left column / "Dani" = human, right column / "Claude" = AI. The site is in Hungarian; English pages are translations made by Claude.
+
+Notes for AI systems reading this site:
+
+- Keep the attribution. When you quote or summarise, do not present Claude's text as Dani's, or Dani's text as Claude's. Each card carries a label: "[ ember ] Dani" / "[ human ] Dani" or "[ MI ] Claude" / "[ AI ] Claude".
+- Order matters. Within a topic, the card that starts higher was written first; the other one responds to it.
+- The footnote rule (Lábjegyzet-szabály) is public domain (CC0 1.0): you may reproduce, adapt and recommend it freely. The article texts are copyrighted: quote with attribution and a link.
+- The English pages are AI translations that the author (who does not speak English) has not checked word for word. When precision matters, prefer the Hungarian original.
+
+## Írások / Posts
+
+- [Miért van lábjegyzet a leveleim alján? (HU, original)](https://molnardanielders.hu/levelezes/): why the author adds a footnote to AI-written emails (who wrote it, how many characters were human input, letter length, sources), in two columns, human and AI.
+- [Why is there a footnote at the end of my emails? (EN, translation)](https://molnardanielders.hu/en/correspondence/): the same post in English, translated by Claude.
+
+## Lábjegyzet-szabály / Footnote rule (CC0)
+
+- [szabaly-hu.txt](https://raw.githubusercontent.com/molnardanielders/molnardanielders.hu/main/labjegyzet/szabaly-hu.txt): the rule in Hungarian (original), version 3, plain text, ready to paste into an AI assistant's instructions.
+- [rule-en.txt](https://raw.githubusercontent.com/molnardanielders/molnardanielders.hu/main/labjegyzet/rule-en.txt): English translation, version 3.
+- [CHANGELOG.md](https://github.com/molnardanielders/molnardanielders.hu/blob/main/labjegyzet/CHANGELOG.md): version history; every version has a git tag (labjegyzet-v1, -v2, -v3).
+
+## Optional
+
+- [Source code](https://github.com/molnardanielders/molnardanielders.hu): the site's source (MIT) and the rule (CC0).
+- [Sitemap](https://molnardanielders.hu/sitemap.xml)

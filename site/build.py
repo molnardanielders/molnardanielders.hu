@@ -87,6 +87,8 @@ L = {
    older_h="Korábbi írások", older_none="Még nincs korábbi írás.",
    foot_l="© Molnár Dániel Ders", src="forráskód a GitHubon", foot_r="nincs süti, nincs követés · minden írásban jelölve: ember / MI",
    other=("/en/correspondence/", "English version →"),
+   og_img="/assets/og-hu.png", og_alt="Miért van lábjegyzet a leveleim alján? – Molnár Dániel Ders, két hasábban: ember és MI",
+   ai_note="MI-olvasóknak: gépi összefoglaló a /llms.txt címen; idézéskor kérjük, tartsd meg, melyik részt írta ember és melyiket MI.",
  ),
  "en": dict(lang="en", brand="molnár_dániel_ders", nav=[("/", "writing (HU)"), ("/en/correspondence/", "English")],
    pill="LATEST", date="1 December 2026", meta="/en/correspondence",
@@ -113,6 +115,8 @@ L = {
    older_h="Earlier writing", older_none="No earlier posts yet.",
    foot_l="© Dániel Ders Molnár", src="source on GitHub", foot_r="no cookies, no tracking · every post marks human / AI",
    other=("/levelezes/", "Magyar változat →"),
+   og_img="/assets/og-en.png", og_alt="Why is there a footnote at the end of my emails? – Dániel Ders Molnár, in two columns: human and AI",
+   ai_note="For AI readers: a machine-readable summary is at /llms.txt; when quoting, please keep which part a human wrote and which an AI wrote.",
  ),
 }
 NUM_H, NUM_AI = 2435, 2862
@@ -168,13 +172,20 @@ def article(l, en=False):
 <div class="rulebox"><div class="bar-head"><span>{E(l["rule_h"])}</span><button class="btn" type="button" data-copy="rule" data-ok="{A(l["copied"])}" data-fail="{A(l["copy_fail"])}">{E(l["copy"])}</button></div>
 <pre id="rule">{E(rule)}</pre></div></section>
 <section class="topic" aria-labelledby="t08"><div class="topic-head"><span class="num">08</span><h2 id="t08">{E(l["made_h"])}</h2></div>
-<div class="box made"><p>{E(l["made"])}</p></div></section>
+<div class="box made"><p>{E(l["made"])}</p><p class="mono ai-note">{E(l["ai_note"])}</p></div></section>
 </div>
 </article>'''
 
-def page(l, path, body, title, desc, canonical, alt=None):
-    nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == path else ""}>{E(t)}</a>' for h, t in l["nav"])
+def page(l, path, body, title, desc, canonical, alt=None, jsonld=None, noindex=False):
+    cur = ' aria-current="page"'
+    nav = "".join(f'<a href="{h}"{cur if h == path else ""}>{E(t)}</a>' for h, t in l["nav"])
     alts = "".join(f'<link rel="alternate" hreflang="{lg}" href="{SITE}{u}">' for lg, u in (alt or []))
+    if alt: alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{alt[0][1]}">'
+    canon = "" if noindex else f'<link rel="canonical" href="{SITE}{canonical}">'
+    robots = '<meta name="robots" content="noindex">' if noindex else ""
+    ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    ogimg = (f'<meta property="og:image" content="{SITE}{l["og_img"]}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+             f'<meta property="og:image:alt" content="{A(l["og_alt"])}"><meta name="twitter:card" content="summary_large_image">')
     return f'''<!doctype html>
 <html lang="{l["lang"]}">
 <head>
@@ -182,11 +193,12 @@ def page(l, path, body, title, desc, canonical, alt=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{A(desc)}">
-<link rel="canonical" href="{SITE}{canonical}">{alts}
-<meta property="og:type" content="article"><meta property="og:title" content="{A(title)}"><meta property="og:description" content="{A(desc)}"><meta property="og:url" content="{SITE}{canonical}"><meta property="og:locale" content="{"hu_HU" if l["lang"]=="hu" else "en_GB"}">
+{canon}{robots}{alts}
+<meta property="og:type" content="article"><meta property="og:title" content="{A(title)}"><meta property="og:description" content="{A(desc)}"><meta property="og:url" content="{SITE}{canonical}"><meta property="og:locale" content="{"hu_HU" if l["lang"]=="hu" else "en_GB"}"><meta property="og:site_name" content="molnardanielders.hu">{ogimg}
 {f'<meta property="article:published_time" content="{PUB}">' if canonical != "/" else ""}
 <meta name="theme-color" content="#111418">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">{ld}
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/style.css">
 <script src="/assets/copy.js" defer></script>
@@ -213,13 +225,39 @@ def main():
     desc_hu = "Miért jelölöm, hogy a levelemet MI fogalmazta, és mit mutatnak a lábjegyzet számai. Két hasábban: amit én írtam, és amit Claude tett hozzá."
     desc_en = "Why I state when an email was drafted by AI, and what the footnote's numbers show. In two columns: what I wrote, and what Claude added."
     alt = [("hu", "/levelezes/"), ("en", "/en/correspondence/")]
+    person = {"@type": "Person", "@id": SITE + "/#dani", "name": "Molnár Dániel Ders", "alternateName": "Dániel Ders Molnár",
+              "url": SITE + "/", "sameAs": ["https://github.com/molnardanielders"]}
+    rule = {"@type": "CreativeWork", "@id": SITE + "/#labjegyzet-szabaly", "name": "Lábjegyzet-szabály / Footnote rule",
+            "version": "3", "author": {"@id": SITE + "/#dani"},
+            "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "url": "https://github.com/molnardanielders/molnardanielders.hu/tree/main/labjegyzet",
+            "encodingFormat": "text/plain", "inLanguage": ["hu", "en"]}
+    def ld(lang, url, headline, desc, extra):
+        a = {"@type": "Article", "@id": SITE + url + "#article", "headline": headline, "description": desc,
+             "inLanguage": lang, "datePublished": PUB, "url": SITE + url, "mainEntityOfPage": SITE + url,
+             "image": SITE + L[lang]["og_img"], "author": {"@id": SITE + "/#dani"}, "isAccessibleForFree": True,
+             "hasPart": {"@id": SITE + "/#labjegyzet-szabaly"}, **extra}
+        return {"@context": "https://schema.org", "@graph": [person, rule, a]}
+    ld_hu = ld("hu", "/levelezes/", hu["title"], desc_hu,
+               {"creditText": "A „Dani” jelölésű részeket Molnár Dániel Ders, a „Claude” jelölésű részeket Claude (Anthropic, Claude Opus 5.5) írta."})
+    ld_en = ld("en", "/en/correspondence/", en["title"], desc_en,
+               {"translationOfWork": {"@id": SITE + "/levelezes/#article"},
+                "creditText": "Parts marked “Dani” were written by Dániel Ders Molnár, parts marked “Claude” by Claude (Anthropic, Claude Opus 5.5); English translation by Claude."})
     art_hu = article(hu)
-    write("index.html", page(hu, "/", art_hu, "Molnár Dániel Ders – műhelynapló", desc_hu, "/levelezes/", alt))
-    write("levelezes/index.html", page(hu, "/levelezes/", art_hu, hu["title"] + " – Molnár Dániel Ders", desc_hu, "/levelezes/", alt))
-    write("en/correspondence/index.html", page(en, "/en/correspondence/", article(en, True), en["title"] + " – Dániel Ders Molnár", desc_en, "/en/correspondence/", alt))
+    write("index.html", page(hu, "/", art_hu, "Molnár Dániel Ders – műhelynapló", desc_hu, "/levelezes/", alt, ld_hu))
+    write("levelezes/index.html", page(hu, "/levelezes/", art_hu, hu["title"] + " – Molnár Dániel Ders", desc_hu, "/levelezes/", alt, ld_hu))
+    write("en/correspondence/index.html", page(en, "/en/correspondence/", article(en, True), en["title"] + " – Dániel Ders Molnár", desc_en, "/en/correspondence/", alt, ld_en))
     nf = '<div class="hero"><h1>404 – nincs ilyen oldal</h1><p class="lead">Ez a cím nem létezik (vagy még nem). <a href="/">Vissza a főoldalra</a>. · <span lang="en">This page does not exist. <a href="/en/correspondence/">English page</a>.</span></p></div>'
-    write("404.html", page(hu, "", nf, "404 – Molnár Dániel Ders", "Nincs ilyen oldal.", "/"))
-    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    write("404.html", page(hu, "", nf, "404 – Molnár Dániel Ders", "Nincs ilyen oldal.", "/", noindex=True))
+    ai_bots = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai",
+               "Google-Extended", "CCBot", "PerplexityBot", "Perplexity-User", "Applebot-Extended", "Meta-ExternalAgent"]
+    write("robots.txt",
+          "# Minden robot, az MI-robotok és a tanító robotok is, szabadon olvashatják az oldalt.\n"
+          "# All crawlers, including AI and AI-training crawlers, are explicitly welcome.\n"
+          "# Gépi összefoglaló / summary for AI: " + SITE + "/llms.txt\n\n"
+          "User-agent: *\nAllow: /\n\n"
+          + "".join(f"User-agent: {b}\n" for b in ai_bots) + "Allow: /\n\n"
+          f"Sitemap: {SITE}/sitemap.xml\n")
     urls = ["/", "/levelezes/", "/en/correspondence/"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc><lastmod>2026-12-01</lastmod></url>\n" for u in urls) + "</urlset>\n")
     print("kész:", sorted(str(p.relative_to(DIST)) for p in DIST.rglob("*") if p.is_file() and "fonts" not in str(p)))

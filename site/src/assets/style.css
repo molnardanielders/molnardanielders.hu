@@ -56,3 +56,4 @@ ol.steps{margin:12px 0 0;padding-left:22px;font-size:16px;line-height:1.6}ol.ste
 .older{display:flex;flex-direction:column;gap:6px}
 @media (max-width:720px){.pair{grid-template-columns:1fr}.card.human,.card.ai{grid-column:1;grid-row:auto}.card.later{margin-top:0}.pair>.sample,.pair>.lines{grid-column:1;grid-row:auto}.legend{display:none}body{font-size:17px}.wrap{padding-top:20px}}
 @media print{body{background:#fff}.site-head nav,.btn{display:none}}
+.ai-note{margin-top:10px;font-size:12px;color:var(--muted)}
