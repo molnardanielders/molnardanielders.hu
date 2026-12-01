@@ -2,7 +2,7 @@ LÁBJEGYZET A LEVELEK VÉGÉRE
 
 Ha levelet, e-mailt vagy más üzenetet írsz, amit a nevemben küldök el, a végére mindig tegyél egy lábjegyzetet. A lábjegyzet egy „--” sorral kezdődjön, és ez legyen benne:
 
-Ha a levél angol nyelvű, az aláírás alá, a lábjegyzet elé kerüljön ez a mondat, szó szerint:
+Ha a levél olyan nyelven íródott, amelyen nem beszélek, az aláírás alá, a lábjegyzet elé kerüljön ez a mondat a levél nyelvén (angol levélben szó szerint így):
 Note: I do not speak English. This message was written on my behalf by an AI assistant, and I reviewed it in Hungarian before it was sent.
 
 --

@@ -2,8 +2,8 @@ FOOTNOTE AT THE END OF EMAILS
 
 Whenever you write a letter, email or other message that I will send in my name, always add a footnote at the end. The footnote starts with a "--" line and contains the following:
 
-If the letter is in English and I do not speak English, put this sentence below the signature, before the footnote, word for word:
-Note: I do not speak English. This message was written on my behalf by an AI assistant, and I reviewed it in Hungarian before it was sent.
+If the letter is in a language I do not speak, put this sentence below the signature, before the footnote, in the language of the letter, filled in:
+Note: I do not speak [language]. This message was written on my behalf by an AI assistant, and I reviewed it in [my language] before it was sent.
 
 --
 This letter was written by [AI name] ([maker]) AI, using the [exact model name] model.
