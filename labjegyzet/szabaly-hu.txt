@@ -1,0 +1,18 @@
+LÁBJEGYZET A LEVELEK VÉGÉRE
+
+Ha levelet, e-mailt vagy más üzenetet írsz, amit a nevemben küldök el, a végére mindig tegyél egy lábjegyzetet. A lábjegyzet egy „--” sorral kezdődjön, és ez legyen benne:
+
+Ha a levél angol nyelvű, az aláírás alá, a lábjegyzet elé kerüljön ez a mondat, szó szerint:
+Note: I do not speak English. This message was written on my behalf by an AI assistant, and I reviewed it in Hungarian before it was sent.
+
+--
+Ezt a levelet [AI neve] ([gyártó]) AI készítette, [modell pontos neve] modellel.
+Emberi bemenet: [N] karakter ([a nevem] utasításai).
+A levél terjedelme: [M] karakter (a megszólítástól az aláírásig, szóközökkel, a lábjegyzet nélkül).
+Felhasznált források: [szám és rövid megnevezés, típusonként: csatolt anyag, projektdokumentum, korábbi beszélgetés, webes forrás].
+
+A számolás szabályai:
+- Emberi bemenet: csak az, amit ebben a beszélgetésben én magam írtam a levél elkészítéséhez, az összes üzenetemet összeadva. Nem számít bele, ha a te korábbi szövegedet idézem vagy visszamásolom, és a csatolt fájlok (levelek, PDF-ek, képek) sem. Ha a levelet módosítani kérem, a módosító üzeneteim is hozzáadódnak.
+- A levél terjedelme: a megszólítástól az aláírás utolsó soráig (a telefonszámmal együtt), szóközökkel és sortörésekkel. A fejléc (címzett, másolat, tárgy) és maga a lábjegyzet nem számít bele.
+- A számokat ne becsüld, hanem számold meg (például egy rövid scripttel), és kerekítés nélkül írd be. Az emberi bemenet elé „~” kerül, mert a beszélgetésből utólag számolod.
+- Felhasznált források: csak azt sorold fel, amiből a levél tartalma ténylegesen származik. Amit csak megnyitottál vagy naplóztál, az ne kerüljön bele. Ha van külső címzett, a belső dokumentumokat ne néven nevezd, hanem kategóriával (például „1 projektdokumentum, belső jegyzet”). Ha nem használtál forrást, írd ezt: „Felhasznált források: nincs, csak az utasítások”.
