@@ -63,7 +63,7 @@ RULE_EN = (ROOT.parent / "labjegyzet" / "rule-en.txt").read_text().strip()
 
 L = {
  "hu": dict(lang="hu", brand="molnár_dániel_ders", nav=[("/", "írások"), ("/en/correspondence/", "English")],
-   pill="LEGÚJABB", meta="2026-12 · /levelezes",
+   pill="LEGÚJABB", date="2026. december 1.", meta="/levelezes",
    title="Miért van lábjegyzet a leveleim alján?",
    lead="Ha a levelemet MI segítségével írtam, a végén leírom, mennyi volt benne az én szavam, mennyi a gépé, és miből dolgozott.",
    short_h="röviden, ha egy levélből jöttél",
@@ -89,7 +89,7 @@ L = {
    other=("/en/correspondence/", "English version →"),
  ),
  "en": dict(lang="en", brand="molnár_dániel_ders", nav=[("/", "writing (HU)"), ("/en/correspondence/", "English")],
-   pill="LATEST", meta="2026-12 · /en/correspondence",
+   pill="LATEST", date="1 December 2026", meta="/en/correspondence",
    title="Why is there a footnote at the end of my emails?",
    lead="When an email of mine was written with AI, I state at the end how much of it is my own words, how much is the machine's, and what it worked from.",
    short_h="in short, if you came from an email",
@@ -116,6 +116,7 @@ L = {
  ),
 }
 NUM_H, NUM_AI = 2435, 2862
+PUB = "2026-12-01"  # megjelenés napja
 
 def p(t): return f"<p>{E(t)}</p>"
 def cpt(n, c): h, b = c[n]; return f"<p><strong>{E(h)}</strong> {E(b)}</p>"
@@ -147,7 +148,7 @@ def article(l, en=False):
     rule = RULE_EN if en else RULE_HU
     return f'''
 <article>
-<div class="hero"><div class="meta"><span class="pill">{E(l["pill"])}</span><span>{E(l["meta"])}</span><a href="{l["other"][0]}" lang="{"hu" if en else "en"}">{E(l["other"][1])}</a></div>
+<div class="hero"><div class="meta"><span class="pill">{E(l["pill"])}</span><span><time datetime="{PUB}">{E(l["date"])}</time> · {E(l["meta"])}</span><a href="{l["other"][0]}" lang="{"hu" if en else "en"}">{E(l["other"][1])}</a></div>
 <h1>{E(l["title"])}</h1><p class="lead">{E(l["lead"])}</p></div>
 <div class="grid2" style="margin-top:32px">
 <div class="box"><h2>{E(l["short_h"])}</h2><p>{E(l["short"])}</p></div>
@@ -183,6 +184,7 @@ def page(l, path, body, title, desc, canonical, alt=None):
 <meta name="description" content="{A(desc)}">
 <link rel="canonical" href="{SITE}{canonical}">{alts}
 <meta property="og:type" content="article"><meta property="og:title" content="{A(title)}"><meta property="og:description" content="{A(desc)}"><meta property="og:url" content="{SITE}{canonical}"><meta property="og:locale" content="{"hu_HU" if l["lang"]=="hu" else "en_GB"}">
+{f'<meta property="article:published_time" content="{PUB}">' if canonical != "/" else ""}
 <meta name="theme-color" content="#111418">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
