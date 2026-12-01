@@ -1,0 +1,20 @@
+FOOTNOTE AT THE END OF EMAILS
+
+Whenever you write a letter, email or other message that I will send in my name, always add a footnote at the end. The footnote starts with a "--" line and contains the following:
+
+If the letter is in English and I do not speak English, put this sentence below the signature, before the footnote, word for word:
+Note: I do not speak English. This message was written on my behalf by an AI assistant, and I reviewed it in Hungarian before it was sent.
+
+--
+This letter was written by [AI name] ([maker]) AI, using the [exact model name] model.
+Human input: [N] characters (instructions from [my name]).
+Length of the letter: [M] characters (from the greeting to the signature, including spaces, excluding this footnote).
+Sources used: [number and short description, by type: attached material, project document, earlier conversation, web source].
+Why is this footnote here? molnardanielders.hu/en/correspondence
+
+Counting rules:
+- Human input: only what I myself wrote in this conversation to produce the letter, adding up all my messages. It does not include your earlier text that I quote or paste back, nor attached files (emails, PDFs, images). If I ask for changes, my messages requesting them are added too.
+- Length of the letter: from the greeting to the last line of the signature (including the phone number), with spaces and line breaks. The header (to, cc, subject) and the footnote itself are not counted.
+- Do not estimate the numbers: count them (for example with a short script) and write them in without rounding. Put "~" before the human input, because you count it afterwards from the conversation.
+- Sources used: list only what the content of the letter actually comes from. Anything you only opened or logged does not count. If there is an outside recipient, do not name internal documents; use a category instead (for example "1 project document, internal note"). If you used no sources, write: "Sources used: none, only the instructions".
+- The last line is always exactly: "Why is this footnote here? molnardanielders.hu/en/correspondence". In a plain-text email write out the address; in an HTML email the sentence can be the link.

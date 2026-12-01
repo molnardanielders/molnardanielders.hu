@@ -10,9 +10,20 @@ Ezt a levelet [AI neve] ([gyártó]) AI készítette, [modell pontos neve] model
 Emberi bemenet: [N] karakter ([a nevem] utasításai).
 A levél terjedelme: [M] karakter (a megszólítástól az aláírásig, szóközökkel, a lábjegyzet nélkül).
 Felhasznált források: [szám és rövid megnevezés, típusonként: csatolt anyag, projektdokumentum, korábbi beszélgetés, webes forrás].
+Miért van itt ez a lábjegyzet? molnardanielders.hu/levelezes
+
+Ha a levél angol nyelvű, a lábjegyzet is angolul szerepeljen, ezzel a sablonnal (a számolás szabályai ugyanazok):
+
+--
+This letter was written by [AI neve] ([gyártó]) AI, using the [modell pontos neve] model.
+Human input: [N] characters (instructions from [a nevem angol sorrendben]).
+Length of the letter: [M] characters (from the greeting to the signature, including spaces, excluding this footnote).
+Sources used: [szám és rövid megnevezés angolul, típusonként: attached material, project document, earlier conversation, web source].
+Why is this footnote here? molnardanielders.hu/en/correspondence
 
 A számolás szabályai:
 - Emberi bemenet: csak az, amit ebben a beszélgetésben én magam írtam a levél elkészítéséhez, az összes üzenetemet összeadva. Nem számít bele, ha a te korábbi szövegedet idézem vagy visszamásolom, és a csatolt fájlok (levelek, PDF-ek, képek) sem. Ha a levelet módosítani kérem, a módosító üzeneteim is hozzáadódnak.
 - A levél terjedelme: a megszólítástól az aláírás utolsó soráig (a telefonszámmal együtt), szóközökkel és sortörésekkel. A fejléc (címzett, másolat, tárgy) és maga a lábjegyzet nem számít bele.
 - A számokat ne becsüld, hanem számold meg (például egy rövid scripttel), és kerekítés nélkül írd be. Az emberi bemenet elé „~” kerül, mert a beszélgetésből utólag számolod.
 - Felhasznált források: csak azt sorold fel, amiből a levél tartalma ténylegesen származik. Amit csak megnyitottál vagy naplóztál, az ne kerüljön bele. Ha van külső címzett, a belső dokumentumokat ne néven nevezd, hanem kategóriával (például „1 projektdokumentum, belső jegyzet”). Ha nem használtál forrást, írd ezt: „Felhasznált források: nincs, csak az utasítások”.
+- Az utolsó sor mindig szó szerint ez: magyar levélben „Miért van itt ez a lábjegyzet? molnardanielders.hu/levelezes”, angol levélben „Why is this footnote here? molnardanielders.hu/en/correspondence”. Sima szöveges levélben a cím kiírva szerepel; HTML-levélben a mondat lehet a link.
