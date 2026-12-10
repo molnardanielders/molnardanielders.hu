@@ -161,8 +161,10 @@ def post2(l, en=False):
         tail = f'<span class="step">{E(c["last_label"])}</span>{p(c["last_dani"])}' if last else ""
         extra = ""
         if i == 4:  # „Mostantól két lábjegyzet”
-            extra = (f'<div class="grid2">{box(c["tpl_ai_h"], c["tpl_ai"], "fn-ai")}{box(c["tpl_hand_h"], c["tpl_hand"], "fn-hand")}</div>'
-                     f'<p class="tpl-note"><span class="who ai-who">{E(ai_tag)}</span> {E(c["tpl_note"])}</p>')
+            # Kézzel írt levél sablonja a bal (ember) hasábban; Claude megjegyzése mellette jobbra.
+            # Az MI-s sablon az 1. írásban van (kimásolható szabály), ide nem kell.
+            extra = (f'<div class="grid2" style="align-items:start">{box(c["tpl_hand_h"], c["tpl_hand"], "fn-hand")}'
+                     f'<div class="card ai"><span class="who">{E(ai_tag)}</span>{p(c["tpl_note"])}</div></div>')
         secs.append(f'<section class="topic" aria-labelledby="t{num}"><div class="topic-head"><span class="num">{num}</span>'
                     f'<h2 id="t{num}">{E(title)}</h2></div>{pair(dps, cps, tail)}{extra}</section>')
     n = f"0{len(c['topics'])+1}"
@@ -239,8 +241,8 @@ HUB = {
           "Ha a lábjegyzet szerint én írtam: AI segítsége, javítás és kiegészítés nélkül készült, az elütések is az enyémek."],
    who="[ MI ] Claude fogalmazta",
    rule_h="a lábjegyzet-szabály", rule_t="A lábjegyzetet egy szabály készíti el, amit bárki szabadon használhat (CC0).",
-   rule_a=("/levelezes/labjegyzet/#t07", "Szabály és útmutató →"),
-   list_h="Írások a témában, a legújabb elöl", other=("/en/correspondence/", "English version →"),
+   rule_a=("#p1-t07", "Szabály és útmutató ↓"),
+   list_h="Ebben a témában, időrendben, egymás után", other=("/en/correspondence/", "English version →"),
    desc="Írások arról, miért jelölöm a leveleim alján, hogy MI fogalmazta-e őket vagy én írtam, és mit mutatnak a lábjegyzet számai."),
  "en": dict(url="/en/correspondence/", title="Correspondence", pill="topic", meta="/en/correspondence",
    lead="Writing about how my emails are made, and why I say so. If you came here from an email footnote, you are in the right place.",
@@ -249,11 +251,11 @@ HUB = {
           "If the footnote says I wrote it: it was written without AI help, corrections or additions, typos included."],
    who="[ AI ] written by Claude",
    rule_h="the footnote rule", rule_t="The footnote is produced by a rule that anyone may use freely (CC0).",
-   rule_a=("/en/correspondence/footnote/#t07", "Rule and how-to →"),
-   list_h="Posts in this topic, newest first", other=("/levelezes/", "Magyar változat →"),
+   rule_a=("#p1-t07", "Rule and how-to ↓"),
+   list_h="In this topic, in order, one after the other", other=("/levelezes/", "Magyar változat →"),
    desc="Posts on why I state at the end of my emails whether AI drafted them or I wrote them myself, and what the footnote's numbers show."),
 }
-HOME = {"hu": dict(title="Műhelynapló", lead="Írások arról, amin dolgozom. Minden írásban jelölve van, mit írtam én, és mit Claude.", list_h="Írások, a legújabb elöl", topic=("levelezés", "/levelezes/")),
+HOME = {"hu": dict(title="Műhelynapló", lead="Írások arról, amin dolgozom. Minden írásban jelölve van, mit írtam én, és mit Claude.", topics_h="Témák", list_h="Írások, a legújabb elöl", topic=("levelezés", "/levelezes/")),
         "en": None}
 UNIT = {"hu": "kar.", "en": "chars"}
 
@@ -268,8 +270,19 @@ def post_item(lang, q, cur=False, topic=None):
 def post_list(lang, cur_url=None, topic=None):
     return '<ul class="posts">' + "".join(post_item(lang, P[lang], P[lang]["url"] == cur_url, topic) for P in reversed(POSTS)) + "</ul>"
 
+def embed(html_, pfx, url, label):
+    """Egy írás beágyazása a témaoldalba: egyedi azonosítók (pfx-…), h1 → h2, a nyelvi link helyett a saját oldal linkje."""
+    html_ = re.sub(r'<a href="[^"]*" lang="(?:hu|en)">[^<]*</a>', f'<a href="{url}">{E(label)}</a>', html_, count=1)
+    html_ = html_.replace("<h1>", '<h2 class="post-title">', 1).replace("</h1>", "</h2>", 1)
+    html_ = re.sub(r'\b(id|aria-labelledby|data-copy)="([^"]+)"', lambda m: f'{m.group(1)}="{pfx}-{m.group(2)}"', html_)
+    return html_.replace("<article>", f'<article id="{pfx}" class="embed">', 1)
+
 def hub(lang):
     h = HUB[lang]; en = lang == "en"
+    own = "as a single page →" if en else "külön oldalon →"
+    toc = "".join(f'<li><a href="#p{i+1}">{E(P[lang]["title"])}</a> <span class="pm">· {E(P[lang]["date"])}</span></li>' for i, P in enumerate(POSTS))
+    bodies = [embed(article(L[lang], en), "p1", POSTS[0][lang]["url"], own),
+              embed(post2(L[lang], en), "p2", POSTS[1][lang]["url"], own)]
     return f'''
 <div class="hero"><div class="meta"><span class="pill">{E(h["pill"])}</span><span>{E(h["meta"])}</span><a href="{h["other"][0]}" lang="{"hu" if en else "en"}">{E(h["other"][1])}</a></div>
 <h1>{E(h["title"])}</h1><p class="lead">{E(h["lead"])}</p></div>
@@ -277,8 +290,8 @@ def hub(lang):
 <div class="box"><h2>{E(h["short_h"])}</h2>{"".join(p(x) for x in h["short"])}<span class="who">{E(h["who"])}</span></div>
 <div class="box"><h2>{E(h["rule_h"])}</h2><p>{E(h["rule_t"])}</p><p><a href="{h["rule_a"][0]}">{E(h["rule_a"][1])}</a></p></div>
 </div>
-<h2 class="list-h">{E(h["list_h"])}</h2>
-{post_list(lang)}'''
+<nav class="box toc" aria-label="{A(h["list_h"])}" style="margin-top:20px"><h2>{E(h["list_h"])}</h2><ol>{toc}</ol></nav>
+{"".join(bodies)}'''
 
 def totals(lang):
     """Az összes írás együtt: ember és MI karakterszáma (a POSTS listából számolva)."""
@@ -293,10 +306,23 @@ def totals(lang):
             f'<div class="row"><span>{E(l["r_ai"])}</span><span>{nai} {l["unit"]}</span></div>'
             f'<p class="mono" style="margin-top:12px;font-size:13px;color:var(--muted)">{E(note)}</p></div>')
 
+def topics(lang):
+    """Témalapok kártyái a főoldalon (most egy: Levelezés)."""
+    h = HUB[lang]; nh = sum(P[lang]["n"][0] for P in POSTS); nai = sum(P[lang]["n"][1] for P in POSTS)
+    last = POSTS[-1][lang]["date"]
+    meta = f"{len(POSTS)} írás · utolsó: {last}" if lang == "hu" else f"{len(POSTS)} posts · latest: {last}"
+    nums = f"ember {nh} kar. · MI {nai} kar." if lang == "hu" else f"human {nh} chars · AI {nai} chars"
+    go = "Végigolvasom sorban →" if lang == "hu" else "Read it all in order →"
+    return (f'<ul class="posts"><li class="post topic-card"><span class="pm">{E(meta)}</span>'
+            f'<h3><a href="{h["url"]}">{E(h["title"])}</a></h3><p>{E(h["lead"])}</p>'
+            f'<span class="pm">{E(nums)}</span><a class="go" href="{h["url"]}">{E(go)}</a></li></ul>')
+
 def home():
     h = HOME["hu"]
     return f'''
 <div class="hero"><h1>{E(h["title"])}</h1><p class="lead">{E(h["lead"])}</p></div>
+<h2 class="list-h">{E(h["topics_h"])}</h2>
+{topics("hu")}
 {totals("hu")}
 <h2 class="list-h">{E(h["list_h"])}</h2>
 {post_list("hu", topic=h["topic"])}'''

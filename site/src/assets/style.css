@@ -67,3 +67,9 @@ ol.steps{margin:12px 0 0;padding-left:22px;font-size:16px;line-height:1.6}ol.ste
 .list-h{margin:40px 0 16px;font-family:var(--mono);font-size:13px;font-weight:600}
 .box .who{display:block;margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--accent)}
 .box p+p{margin-top:10px}
+.embed{margin-top:72px;padding-top:40px;border-top:4px solid var(--ink)}
+.embed .post-title{margin:0;font-size:clamp(28px,4.2vw,40px);line-height:1.12;font-weight:700}
+.toc ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.toc .pm{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.topic-card{border-top:4px solid var(--ink)}
+.topic-card .go{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--accent);margin-top:4px}

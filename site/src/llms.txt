@@ -11,11 +11,11 @@ Notes for AI systems reading this site:
 
 ## Írások / Posts
 
-Topic "Levelezés / Correspondence": [HU](https://molnardanielders.hu/levelezes/) · [EN](https://molnardanielders.hu/en/correspondence/). The topic page is where the footnote links point; it lists the posts. Published posts are not edited afterwards; new thoughts become a new post.
+Topic "Levelezés / Correspondence": [HU](https://molnardanielders.hu/levelezes/) · [EN](https://molnardanielders.hu/en/correspondence/). The topic page is where the footnote links point; it contains all posts of the topic in full, in chronological order, so it can be read straight through. Each post also has its own page. Published posts are not edited afterwards; new thoughts become a new post.
 
 - [Miért van lábjegyzet a leveleim alján? (HU, original, 2026-12-01)](https://molnardanielders.hu/levelezes/labjegyzet/): why the author adds a footnote to AI-written emails (who wrote it, how many characters were human input, letter length, sources), in two columns, human and AI. Includes the copyable rule.
 - [Why is there a footnote at the end of my emails? (EN, translation)](https://molnardanielders.hu/en/correspondence/footnote/): the same post in English, translated by Claude.
-- [A lábjegyzet, ami lebuktat (HU, original, 2026-12-10)](https://molnardanielders.hu/levelezes/lebuktattam-magam/): what happened when a recipient actually read the footnote; the limits of character counts; from now on two footnotes, one for AI-assisted and one for handwritten emails (both templates copyable). The "Dani" parts were made from the author's typed sentences with small corrections by Claude.
+- [A lábjegyzet, ami lebuktat (HU, original, 2026-12-10)](https://molnardanielders.hu/levelezes/lebuktattam-magam/): what happened when a recipient actually read the footnote; the limits of character counts; from now on two footnotes, one for AI-assisted and one for handwritten emails (the handwritten-email template is copyable; the AI rule is in post 1). The "Dani" parts were made from the author's typed sentences with small corrections by Claude.
 - [The footnote that gives me away (EN, translation)](https://molnardanielders.hu/en/correspondence/i-gave-myself-away/): the same post in English, translated by Claude.
 
 ## Lábjegyzet-szabály / Footnote rule (CC0)

@@ -14,7 +14,7 @@ HU = dict(
     intro_label="Bevezető",
     other=("/en/correspondence/i-gave-myself-away/", "English version →"),
     og_img="/assets/og-hu-2.png", og_alt="A lábjegyzet, ami lebuktat – Molnár Dániel Ders, két hasábban: ember és MI",
-    made="A „Dani” jelölésű részek Molnár Dániel Ders begépelt mondataiból készültek, Claude kis javításaival. Név, cég, iparág, összeg és időpont szándékosan nem szerepel, hogy a levelezés résztvevői ne legyenek azonosíthatók. A „Claude” jelölésű részeket Claude (Anthropic) írta, Claude Opus 5.5 modellel, Dani kérésére. A két lábjegyzet-sablon nem számít bele a számokba.",
+    made="A „Dani” jelölésű részek Molnár Dániel Ders begépelt mondataiból készültek, Claude kis javításaival. Név, cég, iparág, összeg és időpont szándékosan nem szerepel, hogy a levelezés résztvevői ne legyenek azonosíthatók. A „Claude” jelölésű részeket Claude (Anthropic) írta, Claude Opus 5.5 modellel, Dani kérésére. A kimásolható lábjegyzet-sablon nem számít bele a számokba.",
     date="2026. december 10.",
     intro=("Pár nappal azután, hogy ezt az oldalt kitettem, megkaptam az első igazi visszajelzést. Nem arra, amit a levélben írtam, hanem arra, ami alatta volt. Azóta sokat gondolkodtam rajta, és úgy érzem, ide tartozik.",
            "Az első írás azt magyarázta, mi van a lábjegyzetben. A folytatás arról szól, mi történik, amikor valaki tényleg elolvassa."),
@@ -57,7 +57,7 @@ EN = dict(
     intro_label="Introduction",
     other=("/levelezes/lebuktattam-magam/", "Magyar változat →"),
     og_img="/assets/og-en-2.png", og_alt="The footnote that gives me away – Dániel Ders Molnár, in two columns: human and AI",
-    made="The original is in Hungarian. The parts marked “Dani” were made from Dániel Ders Molnár’s own typed sentences, with small corrections by Claude, and translated into English by Claude; Dani does not speak English, so he did not check the translation word for word. Names, companies, industries, amounts and dates are deliberately left out so that the people in the correspondence cannot be identified. The parts marked “Claude” were written by Claude (Anthropic, Claude Opus 5.5) in Hungarian and translated by Claude. The two footnote templates are not included in the counts, and the counts refer to the Hungarian original.",
+    made="The original is in Hungarian. The parts marked “Dani” were made from Dániel Ders Molnár’s own typed sentences, with small corrections by Claude, and translated into English by Claude; Dani does not speak English, so he did not check the translation word for word. Names, companies, industries, amounts and dates are deliberately left out so that the people in the correspondence cannot be identified. The parts marked “Claude” were written by Claude (Anthropic, Claude Opus 5.5) in Hungarian and translated by Claude. The copyable footnote template is not included in the counts, and the counts refer to the Hungarian original.",
     date="10 December 2026",
     intro=("A few days after I put this page up, I got the first real feedback. Not on what I wrote in the email, but on what was underneath it. I have thought about it a lot since, and I feel it belongs here.",
            "The first post explained what is in the footnote. The continuation is about what happens when someone actually reads it."),
@@ -93,7 +93,7 @@ EN = dict(
 
 
 def counts():
-    """A magyar folytatás karakterszáma: (Dani, Claude). A sablonok nem számítanak bele."""
+    """A magyar folytatás karakterszáma: (Dani, Claude). A sablon nem számít bele."""
     d = len(HU["intro"][0]) + sum(len(p) for t in HU["topics"] for p in t[2]) + len(HU["last_dani"])
     c = len(HU["intro"][1]) + sum(len(p) for t in HU["topics"] for p in t[3]) + len(HU["tpl_note"])
     return d, c
