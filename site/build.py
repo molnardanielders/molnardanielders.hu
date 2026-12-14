@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
 import folytatas as F
+import harap as H3
 
 ROOT = Path(__file__).parent
 SRC, DIST = ROOT / "src", ROOT / "dist"
@@ -195,6 +196,42 @@ def post2(l, en=False):
 </div>
 </article>'''
 
+def post3(l, en=False):
+    """3. írás: A kígyó a saját farkába harap. A Dani-részek betűre (sortöréssel együtt)."""
+    c = H3.EN if en else H3.HU
+    nh, nai = H3.counts()
+    prev = POSTS[1][l["lang"]]
+    pp = lambda t: "<p>" + "<br>".join(E(x) for x in t.split("\n")) + "</p>"
+    def card(kind, label, ps, later=False):
+        return f'<div class="card {kind}{" later" if later else ""}"><span class="who">{E(label)}</span>{"".join(pp(x) for x in ps)}</div>'
+    secs = []
+    for i, (title, dps, cps) in enumerate(c["topics"]):
+        num = f"0{i+1}"
+        secs.append(f'<section class="topic" aria-labelledby="t{num}"><div class="topic-head"><span class="num">{num}</span><h2 id="t{num}">{E(title)}</h2></div>'
+                    f'<div class="pair">{card("human", l["h_first"], dps)}{card("ai", l["ai_resp"], cps, True)}</div></section>')
+    closing = (f'<p lang="hu">{E(H3.HU["closing"])}</p><p class="tpl-src mono">{E(c["closing_tr"])}</p>' if en else pp(c["closing"]))
+    secs.append(f'<section class="topic"><div class="card human solo"><span class="who">{E(c["closing_label"])}</span>{closing}'
+                f'<pre class="sample hfn-under" aria-label="{A(c["hfn_label"])}">{E(HUMAN_FN)}</pre><span class="step">{E(c["hfn_label"])}</span></div></section>')
+    n = f"0{len(c['topics'])+1}"
+    secs.append(f'<section class="topic" aria-labelledby="t{n}"><div class="topic-head"><span class="num">{n}</span><h2 id="t{n}">{E(l["made_h"])}</h2></div>'
+                f'<div class="box made"><p>{E(c["made"])}</p><p class="mono ai-note">{E(l["ai_note"])}</p></div></section>')
+    return f'''
+<article>
+<div class="hero"><div class="meta"><span class="pill">{E(c["pill"])}</span><span><time datetime="{H3.MOD}">{E(c["date"])}</time> · {E(c["meta"])}</span><a href="{c["other"][0]}" lang="{"hu" if en else "en"}">{E(c["other"][1])}</a></div>
+<h1>{E(c["title"])}</h1><p class="lead">{E(c["lead"])}</p></div>
+<div class="grid2" style="margin-top:32px">
+<div class="box"><h2>{E(c["prev_h"])}</h2><p><a href="{prev["url"]}">{E(prev["title"])}</a></p><p>{E(c["prev_t"])}</p></div>
+<div class="box ratio" role="group" aria-label="{A(l["ratio_h"])}"><span class="label">{E(l["ratio_h"])}</span>
+<div class="row"><span>{E(l["r_h"])}</span><span>{nh} {l["unit"]}</span></div>
+<div class="bar" aria-hidden="true"><span style="flex:{nh}"></span><span style="flex:{nai}"></span></div>
+<div class="row"><span>{E(l["r_ai"])}</span><span>{nai} {l["unit"]}</span></div></div>
+</div>
+<div class="legend" aria-hidden="true" style="margin-top:40px"><span>{E(l["leg_h"])}</span><span>{E(l["leg_ai"])}</span></div>
+<div style="display:flex;flex-direction:column;gap:40px;margin-top:20px">
+{"".join(secs)}
+</div>
+</article>'''
+
 def article(l, en=False):
     D, DR, DX, CC = (EN_DANI, EN_DANI_RESP, EN_DANI_EXP, EN_C) if en else (DANI, DANI_RESP, DANI_EXP, C)
     c3c, c7r = (EN_C3_CLOSE, EN_C7_REACT) if en else (C3_CLOSE, C7_REACT)
@@ -240,6 +277,8 @@ POSTS = [
      "en": dict(lang="en", url="/en/correspondence/footnote/", title=L["en"]["title"], date=L["en"]["date"], iso=PUB, mod=PUB, n=(2435, 2862), lead=L["en"]["lead"])},
     {"hu": dict(lang="hu", url="/levelezes/lebuktattam-magam/", title=F.HU["title"], date=F.HU["date"], iso=F.MOD, mod=F.FIX, n=F.counts(), lead=F.HU["lead"]),
      "en": dict(lang="en", url="/en/correspondence/i-gave-myself-away/", title=F.EN["title"], date=F.EN["date"], iso=F.MOD, mod=F.FIX, n=F.counts(), lead=F.EN["lead"])},
+    {"hu": dict(lang="hu", url="/levelezes/a-kigyo-a-sajat-farkaba-harap/", title=H3.HU["title"], date=H3.HU["date"], iso=H3.MOD, mod=H3.MOD, n=H3.counts(), lead=H3.HU["lead"]),
+     "en": dict(lang="en", url="/en/correspondence/the-snake-bites-its-own-tail/", title=H3.EN["title"], date=H3.EN["date"], iso=H3.MOD, mod=H3.MOD, n=H3.counts(), lead=H3.EN["lead"])},
 ]
 HUB = {
  "hu": dict(url="/levelezes/", title="Levelezés", pill="téma", meta="/levelezes",
@@ -294,7 +333,8 @@ def hub(lang):
     own = "as a single page →" if en else "külön oldalon →"
     toc = "".join(f'<li><a href="#p{i+1}">{E(P[lang]["title"])}</a> <span class="pm">· {E(P[lang]["date"])}</span></li>' for i, P in enumerate(POSTS))
     bodies = [embed(article(L[lang], en), "p1", POSTS[0][lang]["url"], own),
-              embed(post2(L[lang], en), "p2", POSTS[1][lang]["url"], own)]
+              embed(post2(L[lang], en), "p2", POSTS[1][lang]["url"], own),
+              embed(post3(L[lang], en), "p3", POSTS[2][lang]["url"], own)]
     return f'''
 <div class="hero"><div class="meta"><span class="pill">{E(h["pill"])}</span><span>{E(h["meta"])}</span><a href="{h["other"][0]}" lang="{"hu" if en else "en"}">{E(h["other"][1])}</a></div>
 <h1>{E(h["title"])}</h1><p class="lead">{E(h["lead"])}</p></div>
@@ -435,6 +475,14 @@ def main():
         l2 = dict(l, og_img=F.HU["og_img"] if lang == "hu" else F.EN["og_img"], og_alt=(F.HU if lang == "hu" else F.EN)["og_alt"])
         write(q["url"].strip("/") + "/index.html", page(l2, q["url"], post2(l, lang == "en"), q["title"] + (" – Molnár Dániel Ders" if lang == "hu" else " – Dániel Ders Molnár"),
               desc2[lang], q["url"], a2, art_ld(lang, 1, desc2[lang], {"image": SITE + l2["og_img"], "isBasedOn": {"@id": SITE + POSTS[0][lang]["url"] + "#article"}}),
+              dates=(q["iso"], q["mod"]), related=True))
+    # 3. írás
+    a3 = alt(POSTS[2]["hu"]["url"], POSTS[2]["en"]["url"])
+    for lang, l in (("hu", hu), ("en", en)):
+        q = POSTS[2][lang]; c3 = H3.HU if lang == "hu" else H3.EN
+        l3 = dict(l, og_img=c3["og_img"], og_alt=c3["og_alt"])
+        write(q["url"].strip("/") + "/index.html", page(l3, q["url"], post3(l, lang == "en"), q["title"] + (" – Molnár Dániel Ders" if lang == "hu" else " – Dániel Ders Molnár"),
+              c3["desc"], q["url"], a3, art_ld(lang, 2, c3["desc"], {"image": SITE + c3["og_img"], "isBasedOn": {"@id": SITE + POSTS[1][lang]["url"] + "#article"}}),
               dates=(q["iso"], q["mod"]), related=True))
     # főoldal
     home_ld = {"@context": "https://schema.org", "@graph": [person, {"@type": "Blog", "@id": SITE + "/#blog", "name": "Molnár Dániel Ders – műhelynapló",
