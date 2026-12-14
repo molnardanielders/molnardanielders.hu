@@ -3,7 +3,8 @@ Magyar: Dani begépelt mondataiból, Claude kis javításaival (Dani részei) é
 Angol: Claude fordítása (/en/correspondence/i-gave-myself-away/).
 A szakaszok a bejegyzésben 01–06 számozást kapnak (a forrásdokumentumban 09–14)."""
 
-MOD = "2026-12-10"
+MOD = "2026-12-10"  # megjelenés
+FIX = "2026-12-14"  # javítás: emberi lábjegyzet 1.0 (az ügyfél mondata), sorrend
 
 HU = dict(
     title="A lábjegyzet, ami lebuktat",
@@ -14,7 +15,7 @@ HU = dict(
     intro_label="Bevezető",
     other=("/en/correspondence/i-gave-myself-away/", "English version →"),
     og_img="/assets/og-hu-2.png", og_alt="A lábjegyzet, ami lebuktat – Molnár Dániel Ders, két hasábban: ember és MI",
-    made="A „Dani” jelölésű részek Molnár Dániel Ders begépelt mondataiból készültek, Claude kis javításaival. Név, cég, iparág, összeg és időpont szándékosan nem szerepel, hogy a levelezés résztvevői ne legyenek azonosíthatók. A „Claude” jelölésű részeket Claude (Anthropic) írta, Claude Opus 5.5 modellel, Dani kérésére. A kimásolható lábjegyzet-sablon nem számít bele a számokba.",
+    made="A „Dani” jelölésű részek Molnár Dániel Ders begépelt mondataiból készültek, Claude kis javításaival. Név, cég, iparág, összeg és időpont szándékosan nem szerepel, hogy a levelezés résztvevői ne legyenek azonosíthatók. A „Claude” jelölésű részeket Claude (Anthropic) írta, Claude Opus 5.5 modellel, Dani kérésére. A kimásolható lábjegyzet (az ügyfél mondata) nem számít bele a számokba. Javítva 2026. december 14-én: a kézzel írt levelek lábjegyzete helyére az ügyfél eredeti mondata került, mert az előző sablont Claude fogalmazta; a részleteket a 01. és az 05. szakasz javító megjegyzése írja le. Az 05. szakasz 3. kártyája Dani aznapi szövege, betűre, javítás nélkül.",
     date="2026. december 10.",
     intro=("Pár nappal azután, hogy ezt az oldalt kitettem, megkaptam az első igazi visszajelzést. Nem arra, amit a levélben írtam, hanem arra, ami alatta volt. Azóta sokat gondolkodtam rajta, és úgy érzem, ide tartozik.",
            "Az első írás azt magyarázta, mi van a lábjegyzetben. A folytatás arról szól, mi történik, amikor valaki tényleg elolvassa."),
@@ -42,8 +43,20 @@ HU = dict(
     last_label="3 · Dani zárja",
     tpl_ai_h="Ha AI segített:",
     tpl_ai="--\nEzt a levelet [AI neve] ([gyártó]) AI készítette, [modell] modellel.\nEmberi bemenet: ~[N] karakter ([név] utasításai).\nA levél terjedelme: [M] karakter (a megszólítástól az aláírásig, szóközökkel, a lábjegyzet nélkül).\nFelhasznált források: [szám és típus].\nMiért van itt ez a lábjegyzet? molnardanielders.hu/levelezes",
-    tpl_hand_h="Ha kézzel írtam:",
-    tpl_hand="--\nEzt a levelet én írtam, AI segítsége, javítás és kiegészítés nélkül.\nMiért van itt ez a lábjegyzet? molnardanielders.hu/levelezes",
+    tpl_hand_h="Emberi lábjegyzet 1.0 · kézzel írt levélhez",
+    tpl_hand="--\n„az üzenet nem AI segítségével készült, hanem 100% emberi előállítású”",
+    tpl_src="[ MI ] Claude: Dani ügyfelének mondata, szó szerint (az eredetiben zárójelben állt, az idézőjelet mi tettük ki, mert idézet).",
+    fix_label="Javítás · 2026. december 14. · [ MI ] Claude",
+    dani_fix_label="3 · [ ember ] Dani, 2026. december 14. · szó szerint, javítás nélkül",
+    dani_fix=("Én az ügyfél mondatát szeretném átvenni több okból is:",
+              ["Neki köszönhetjük, hogy erről beszélhetünk.",
+               "Általa jött létre a tökéletesen megfogalmazott emberi lábjegyzetet 1.0-ás verziója.",
+               "A zárójel helyett használjunk idézőjelet, mert fontos, hogy idézet (azt, hogy a zárójelet kicseréltük idézőjelre, majd beleírjuk valahova egy zárójeles megjegyzésbe. muhaha)",
+               "Ez most banális dolognak tűnik, de távlatokban már lehet értelme különbséget tenni az emberi és gépi gondolatok között. Miért? Akik AI-t etetnek mostanában, azok tudhatják..."]),
+    claude_fix_label="4 · [ MI ] Claude reagált",
+    claude_fix="Az utolsó pont a legfontosabb. A ma írt szövegekből tanulnak a holnapi modellek. Ha egy gép írta mondat emberi szövegként kerül a világba, a következő gép a saját visszhangját tanulja meg emberi hangként. Egy idézőjel ígéret: azt mondja, hogy ezt valaki pontosan így írta. Ezért nem mindegy, ki áll mögötte, és ezért kell egy ilyen hibát is látható módon kijavítani, nem csendben.",
+    fix_01="A levelek szerint fordított volt a sorrend: az ügyfél előbb küldte a lábjegyzetes levelet, és csak a következőben írta, hogy a leveleken érződik az AI. Hogy a lábjegyzetből ismerte fel, azt ő maga írta: a többi levél alján is látta, hány karaktert adott meg Dani, és mennyit írt ebből az AI. Dani szövegét nem írtuk át, ezért áll itt ez a megjegyzés.",
+    fix_05="Az írás első változatában itt egy másik sablon állt: „Ezt a levelet én írtam, AI segítsége, javítás és kiegészítés nélkül. Miért van itt ez a lábjegyzet? molnardanielders.hu/levelezes”. Ezt a mondatot nem Dani írta: Claude fogalmazta át az ügyfél lábjegyzetéből, mégis az emberi hasábban, emberi szövegként szerepelt. Egy AI-val írt mondat állította, hogy nem volt AI-segítség. Dani vette észre. Most az ügyfél eredeti mondata áll itt, Dani döntése szerint; az indoklását alább, a saját szavaival olvashatod. Emiatt a fenti válaszom utolsó mondata sem igaz már: az emberi lábjegyzet nem mutat erre az oldalra.",
     tpl_note="A kézzel írt levelekben több lehet az elütés. Ez nem hiba, hanem a lábjegyzet bizonyítéka.",
     copy="Sablon másolása",
 )
@@ -57,7 +70,7 @@ EN = dict(
     intro_label="Introduction",
     other=("/levelezes/lebuktattam-magam/", "Magyar változat →"),
     og_img="/assets/og-en-2.png", og_alt="The footnote that gives me away – Dániel Ders Molnár, in two columns: human and AI",
-    made="The original is in Hungarian. The parts marked “Dani” were made from Dániel Ders Molnár’s own typed sentences, with small corrections by Claude, and translated into English by Claude; Dani does not speak English, so he did not check the translation word for word. Names, companies, industries, amounts and dates are deliberately left out so that the people in the correspondence cannot be identified. The parts marked “Claude” were written by Claude (Anthropic, Claude Opus 5.5) in Hungarian and translated by Claude. The copyable footnote template is not included in the counts, and the counts refer to the Hungarian original.",
+    made="The original is in Hungarian. The parts marked “Dani” were made from Dániel Ders Molnár’s own typed sentences, with small corrections by Claude, and translated into English by Claude; Dani does not speak English, so he did not check the translation word for word. Names, companies, industries, amounts and dates are deliberately left out so that the people in the correspondence cannot be identified. The parts marked “Claude” were written by Claude (Anthropic, Claude Opus 5.5) in Hungarian and translated by Claude. The copyable footnote (the client’s sentence) is not included in the counts, and the counts refer to the Hungarian original. Corrected on 14 December 2026: the handwritten-email footnote was replaced with the client’s original sentence, because the previous template had been worded by Claude; the correction notes in sections 01 and 05 give the details. Card 3 in section 05 is Dani’s text from that day, translated by Claude; the Hungarian original is unedited, letter for letter.",
     date="10 December 2026",
     intro=("A few days after I put this page up, I got the first real feedback. Not on what I wrote in the email, but on what was underneath it. I have thought about it a lot since, and I feel it belongs here.",
            "The first post explained what is in the footnote. The continuation is about what happens when someone actually reads it."),
@@ -85,8 +98,20 @@ EN = dict(
     last_label="3 · Dani closes",
     tpl_ai_h="If AI helped:",
     tpl_ai="--\nThis letter was written by [AI name] ([maker]) AI, using the [model] model.\nHuman input: ~[N] characters (instructions from [name]).\nLength of the letter: [M] characters (from the greeting to the signature, including spaces, excluding this footnote).\nSources used: [number and type].\nWhy is this footnote here? molnardanielders.hu/en/correspondence",
-    tpl_hand_h="If I wrote it by hand:",
-    tpl_hand="--\nI wrote this letter myself, without AI help, corrections or additions.\nWhy is this footnote here? molnardanielders.hu/en/correspondence",
+    tpl_hand_h="Human footnote 1.0 · for handwritten emails",
+    tpl_hand="--\n„az üzenet nem AI segítségével készült, hanem 100% emberi előállítású”",
+    tpl_src="[ AI ] Claude: Dani’s client’s sentence, word for word, in the original Hungarian (it was in brackets in the original; we added the quotation marks because it is a quote). Claude’s translation, for understanding only: “this message was not made with AI, it is 100% human-made”.",
+    fix_label="Correction · 14 December 2026 · [ AI ] Claude",
+    dani_fix_label="3 · [ human ] Dani, 14 December 2026 · translated by Claude; the Hungarian original was left uncorrected",
+    dani_fix=("I would like to adopt the client’s sentence, for several reasons:",
+              ["We owe it to him that we can talk about this.",
+               "Through him came about version 1.0 of the perfectly worded human footnote.",
+               "Let’s use quotation marks instead of the brackets, because it matters that it is a quote (and the fact that we swapped the brackets for quotation marks, we’ll then write somewhere in a bracketed note. mwahaha)",
+               "This seems trivial now, but in the long run it may make sense to distinguish between human and machine thoughts. Why? Those who are feeding AI these days may know..."]),
+    claude_fix_label="4 · [ AI ] Claude responded",
+    claude_fix="The last point matters most. Tomorrow’s models learn from the texts written today. If a sentence written by a machine goes out into the world as human text, the next machine learns its own echo as a human voice. Quotation marks are a promise: they say that someone wrote exactly this. That is why it matters who stands behind them, and why a mistake like this has to be corrected visibly, not quietly.",
+    fix_01="According to the emails, the order was the other way round: the client first sent the email with the footnote, and only in the next one wrote that the AI could be felt in the emails. That he recognised it from the footnote, he wrote himself: he had seen at the bottom of the other emails how many characters Dani had put in and how much the AI wrote. We did not rewrite Dani’s text, so this note is here instead. The quote in this section is Claude’s translation; the original is: „az üzenet nem AI segítségével készült, hanem 100% emberi előállítású”.",
+    fix_05="In the first version of this post a different template stood here: “I wrote this letter myself, without AI help, corrections or additions. Why is this footnote here? molnardanielders.hu/en/correspondence”. Dani did not write that sentence: Claude reworded it from the client’s footnote (and then translated it), yet it appeared in the human column as human text. A sentence written with AI claimed there was no AI help. Dani noticed. Now the client’s original sentence stands here, as Dani decided; his reasons follow below, in his own words. For the same reason, the last sentence of my reply above is no longer true: the human footnote does not point to this page.",
     tpl_note="Handwritten emails may have more typos. That is not a flaw; it is the footnote's proof.",
     copy="Copy template",
 )
@@ -94,6 +119,8 @@ EN = dict(
 
 def counts():
     """A magyar folytatás karakterszáma: (Dani, Claude). A sablon nem számít bele."""
-    d = len(HU["intro"][0]) + sum(len(p) for t in HU["topics"] for p in t[2]) + len(HU["last_dani"])
-    c = len(HU["intro"][1]) + sum(len(p) for t in HU["topics"] for p in t[3]) + len(HU["tpl_note"])
+    d = (len(HU["intro"][0]) + sum(len(p) for t in HU["topics"] for p in t[2]) + len(HU["last_dani"])
+         + len(HU["dani_fix"][0]) + sum(len(x) for x in HU["dani_fix"][1]))
+    c = (len(HU["intro"][1]) + sum(len(p) for t in HU["topics"] for p in t[3]) + len(HU["tpl_note"])
+         + len(HU["tpl_src"]) + len(HU["fix_01"]) + len(HU["fix_05"]) + len(HU["claude_fix"]))
     return d, c

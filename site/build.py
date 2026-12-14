@@ -63,6 +63,7 @@ EN_C7_REACT = "This misunderstanding comes from the footnote showing the wording
 
 RULE_HU = (ROOT.parent / "labjegyzet" / "szabaly-hu.txt").read_text().strip()
 RULE_EN = (ROOT.parent / "labjegyzet" / "rule-en.txt").read_text().strip()
+HUMAN_FN = (ROOT.parent / "labjegyzet" / "emberi-labjegyzet.txt").read_text().strip()  # emberi lábjegyzet 1.1, minden sora ember írta
 
 L = {
  "hu": dict(lang="hu", brand="molnár_dániel_ders", nav=[("/", "írások"), ("/en/correspondence/", "English")],
@@ -160,11 +161,18 @@ def post2(l, en=False):
         last = i == len(c["topics"]) - 1
         tail = f'<span class="step">{E(c["last_label"])}</span>{p(c["last_dani"])}' if last else ""
         extra = ""
+        fix = lambda t: f'<div class="box fix"><span class="label">{E(c["fix_label"])}</span>{p(t)}</div>'
+        if i == 0:
+            extra = fix(c["fix_01"])
         if i == 4:  # „Mostantól két lábjegyzet”
             # Kézzel írt levél sablonja a bal (ember) hasábban; Claude megjegyzése mellette jobbra.
             # Az MI-s sablon az 1. írásban van (kimásolható szabály), ide nem kell.
-            extra = (f'<div class="grid2" style="align-items:start">{box(c["tpl_hand_h"], c["tpl_hand"], "fn-hand")}'
-                     f'<div class="card ai"><span class="who">{E(ai_tag)}</span>{p(c["tpl_note"])}</div></div>')
+            extra = (f'<div class="grid2" style="align-items:start"><div>{box(c["tpl_hand_h"], c["tpl_hand"], "fn-hand")}'
+                     f'<p class="tpl-src mono">{E(c["tpl_src"])}</p></div>'
+                     f'<div class="card ai"><span class="who">{E(ai_tag)}</span>{p(c["tpl_note"])}</div></div>{fix(c["fix_05"])}'
+                     f'<div class="pair"><div class="card human"><span class="who">{E(c["dani_fix_label"])}</span>{p(c["dani_fix"][0])}'
+                     f'<ul class="dani-list">{"".join(f"<li>{E(x)}</li>" for x in c["dani_fix"][1])}</ul></div>'
+                     f'<div class="card ai later"><span class="who">{E(c["claude_fix_label"])}</span>{p(c["claude_fix"])}</div></div>')
         secs.append(f'<section class="topic" aria-labelledby="t{num}"><div class="topic-head"><span class="num">{num}</span>'
                     f'<h2 id="t{num}">{E(title)}</h2></div>{pair(dps, cps, tail)}{extra}</section>')
     n = f"0{len(c['topics'])+1}"
@@ -230,29 +238,33 @@ def article(l, en=False):
 POSTS = [
     {"hu": dict(lang="hu", url="/levelezes/labjegyzet/", title=L["hu"]["title"], date=L["hu"]["date"], iso=PUB, mod=PUB, n=(2435, 2862), lead=L["hu"]["lead"]),
      "en": dict(lang="en", url="/en/correspondence/footnote/", title=L["en"]["title"], date=L["en"]["date"], iso=PUB, mod=PUB, n=(2435, 2862), lead=L["en"]["lead"])},
-    {"hu": dict(lang="hu", url="/levelezes/lebuktattam-magam/", title=F.HU["title"], date=F.HU["date"], iso=F.MOD, mod=F.MOD, n=F.counts(), lead=F.HU["lead"]),
-     "en": dict(lang="en", url="/en/correspondence/i-gave-myself-away/", title=F.EN["title"], date=F.EN["date"], iso=F.MOD, mod=F.MOD, n=F.counts(), lead=F.EN["lead"])},
+    {"hu": dict(lang="hu", url="/levelezes/lebuktattam-magam/", title=F.HU["title"], date=F.HU["date"], iso=F.MOD, mod=F.FIX, n=F.counts(), lead=F.HU["lead"]),
+     "en": dict(lang="en", url="/en/correspondence/i-gave-myself-away/", title=F.EN["title"], date=F.EN["date"], iso=F.MOD, mod=F.FIX, n=F.counts(), lead=F.EN["lead"])},
 ]
 HUB = {
  "hu": dict(url="/levelezes/", title="Levelezés", pill="téma", meta="/levelezes",
    lead="Írások arról, hogyan készülnek a leveleim, és miért jelölöm. Ha egy levél lábjegyzetéből jöttél, jó helyen vagy.",
    short_h="röviden, ha egy levélből jöttél",
    short=["Ha a lábjegyzet szerint MI készítette: a levelet MI fogalmazta az utasításaimból, és elküldés előtt átolvastam. A számok megmutatják, mennyit írtam én. Nem kell ugyanilyen hosszan válaszolnod.",
-          "Ha a lábjegyzet szerint én írtam: AI segítsége, javítás és kiegészítés nélkül készült, az elütések is az enyémek."],
+          "Ha a lábjegyzet szerint az üzenet 100% emberi előállítású: AI nélkül, saját kezűleg írtam, az elütések is az enyémek."],
    who="[ MI ] Claude fogalmazta",
    rule_h="a lábjegyzet-szabály", rule_t="A lábjegyzetet egy szabály készíti el, amit bárki szabadon használhat (CC0).",
    rule_a=("#p1-t07", "Szabály és útmutató ↓"),
-   list_h="Ebben a témában, időrendben, egymás után", other=("/en/correspondence/", "English version →"),
+   list_h="Ebben a témában, időrendben, egymás után",
+   hfn_h="Emberi lábjegyzet 1.1 · kézzel írt levélhez", hfn_copy="Lábjegyzet másolása",
+   hfn_src="[ MI ] Claude: Ebben a lábjegyzetben nincs gépi szöveg. Az 1.0 Dani ügyfelének mondata, szó szerint (az eredetiben zárójelben állt, az idézőjelet mi tettük ki, mert idézet); az 1.1-ben Dani hozzáírta az utolsó sort. A történetét a 2. írás meséli el.", other=("/en/correspondence/", "English version →"),
    desc="Írások arról, miért jelölöm a leveleim alján, hogy MI fogalmazta-e őket vagy én írtam, és mit mutatnak a lábjegyzet számai."),
  "en": dict(url="/en/correspondence/", title="Correspondence", pill="topic", meta="/en/correspondence",
    lead="Writing about how my emails are made, and why I say so. If you came here from an email footnote, you are in the right place.",
    short_h="in short, if you came from an email",
    short=["If the footnote says AI wrote it: the email was drafted by AI from my instructions, and I reviewed it before sending. The numbers show how much I wrote. You don't need to reply at the same length.",
-          "If the footnote says I wrote it: it was written without AI help, corrections or additions, typos included."],
+          "If the footnote says the message is 100% human-made: I wrote it by hand, without AI, typos included."],
    who="[ AI ] written by Claude",
    rule_h="the footnote rule", rule_t="The footnote is produced by a rule that anyone may use freely (CC0).",
    rule_a=("#p1-t07", "Rule and how-to ↓"),
-   list_h="In this topic, in order, one after the other", other=("/levelezes/", "Magyar változat →"),
+   list_h="In this topic, in order, one after the other",
+   hfn_h="Human footnote 1.1 · for handwritten emails (Hungarian original)", hfn_copy="Copy footnote",
+   hfn_src="[ AI ] Claude: This footnote contains no machine text. Version 1.0 is Dani’s client’s sentence, word for word (it was in brackets in the original; we added the quotation marks because it is a quote); in 1.1 Dani added the last line. Claude’s translation, for understanding only: “this message was not made with AI, it is 100% human-made” / “Why did he put that there? molnardanielders.hu/levelezes”. Post 2 tells its story.", other=("/levelezes/", "Magyar változat →"),
    desc="Posts on why I state at the end of my emails whether AI drafted them or I wrote them myself, and what the footnote's numbers show."),
 }
 HOME = {"hu": dict(title="Műhelynapló", lead="Írások arról, amin dolgozom. Minden írásban jelölve van, mit írtam én, és mit Claude.", topics_h="Témák", list_h="Írások, a legújabb elöl", topic=("levelezés", "/levelezes/")),
@@ -290,6 +302,8 @@ def hub(lang):
 <div class="box"><h2>{E(h["short_h"])}</h2>{"".join(p(x) for x in h["short"])}<span class="who">{E(h["who"])}</span></div>
 <div class="box"><h2>{E(h["rule_h"])}</h2><p>{E(h["rule_t"])}</p><p><a href="{h["rule_a"][0]}">{E(h["rule_a"][1])}</a></p></div>
 </div>
+<div class="grid2" style="margin-top:20px;align-items:start"><div class="rulebox"><div class="bar-head"><span>{E(h["hfn_h"])}</span><button class="btn" type="button" data-copy="hfn" data-ok="{A(L[lang]["copied"])}" data-fail="{A(L[lang]["copy_fail"])}">{E(h["hfn_copy"])}</button></div><pre id="hfn">{E(HUMAN_FN)}</pre></div>
+<p class="tpl-src mono" style="margin:0">{E(h["hfn_src"])}</p></div>
 <nav class="box toc" aria-label="{A(h["list_h"])}" style="margin-top:20px"><h2>{E(h["list_h"])}</h2><ol>{toc}</ol></nav>
 {"".join(bodies)}'''
 
