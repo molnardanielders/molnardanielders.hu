@@ -211,7 +211,8 @@ def post3(l, en=False):
                     f'<div class="pair">{card("human", l["h_first"], dps)}{card("ai", l["ai_resp"], cps, True)}</div></section>')
     closing = (f'<p lang="hu">{E(H3.HU["closing"])}</p><p class="tpl-src mono">{E(c["closing_tr"])}</p>' if en else pp(c["closing"]))
     secs.append(f'<section class="topic"><div class="card human solo"><span class="who">{E(c["closing_label"])}</span>{closing}'
-                f'<pre class="sample hfn-under" aria-label="{A(c["hfn_label"])}">{E(HUMAN_FN)}</pre><span class="step">{E(c["hfn_label"])}</span></div></section>')
+                f'<div class="rulebox hfn-under"><div class="bar-head"><span>{E(c["hfn_label"])}</span><button class="btn" type="button" data-copy="hfn3" '
+                f'data-ok="{A(l["copied"])}" data-fail="{A(l["copy_fail"])}">{E(c["hfn_copy"])}</button></div><pre id="hfn3">{E(HUMAN_FN)}</pre></div></div></section>')
     n = f"0{len(c['topics'])+1}"
     secs.append(f'<section class="topic" aria-labelledby="t{n}"><div class="topic-head"><span class="num">{n}</span><h2 id="t{n}">{E(l["made_h"])}</h2></div>'
                 f'<div class="box made"><p>{E(c["made"])}</p><p class="mono ai-note">{E(l["ai_note"])}</p></div></section>')

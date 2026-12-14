@@ -38,6 +38,7 @@ HU = dict(
     closing="Ma ennyire futotta, de már alakul két igen érdekes mellékszál...",
     closing_placeholder="[ ELŐNÉZET: ide jön Dani záró szövege, betűre ]",
     hfn_label="emberi lábjegyzet 1.1 · ez csak a fenti zárszóra vonatkozik",
+    hfn_copy="Lábjegyzet másolása",
     made="A „Dani” jelölésű részek Molnár Dániel Ders 2026. december 14-i csetüzenetei, betűre, javítás nélkül, elütésekkel együtt; a hibáról szóló részeket válogattuk ki. A „Claude” jelölésű részeket Claude (Anthropic) írta, Claude Opus 5.5 modellel. A cím és a szakaszcímek Claude javaslatai, Dani jóváhagyásával. Az ügyfél neve, cége és a levél időpontja szándékosan nem szerepel. A zárszó alatti emberi lábjegyzet csak a zárszóra vonatkozik, mert az írás többi részében Claude szövege is van.",
 )
 
@@ -79,5 +80,6 @@ EN = dict(
     closing_label="[ human ] Dani · closing words (Hungarian original)",
     closing_tr="[ AI ] Claude's translation: “That's all I had in me today, but two very interesting side threads are already taking shape...”",
     hfn_label="human footnote 1.1 · applies only to Dani's Hungarian closing words above, not to the translation",
+    hfn_copy="Copy footnote",
     made="The original is in Hungarian. The parts marked “Dani” are Dániel Ders Molnár's chat messages of 14 December 2026, translated into English by Claude; in the Hungarian original they are letter for letter, uncorrected, typos included, and Hungarian quotes are kept here in the original with a translation beside them. Dani does not speak English, so he did not check the translation word for word. The parts marked “Claude” were written by Claude (Anthropic, Claude Opus 5.5) in Hungarian and translated by Claude. The titles are Claude's suggestions, approved by Dani. The client's name, company and the date of the email are deliberately left out. The human footnote under the closing words applies only to the Hungarian closing words, because the rest of the post also contains Claude's text and translation. The counts refer to the Hungarian original.",
 )

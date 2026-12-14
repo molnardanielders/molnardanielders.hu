@@ -76,4 +76,4 @@ ol.steps{margin:12px 0 0;padding-left:22px;font-size:16px;line-height:1.6}ol.ste
 .fix{border-left:4px solid var(--accent);margin-top:16px}.fix .label{color:var(--accent)}
 .tpl-src{margin:8px 2px 0;font-size:12px;line-height:1.5;color:var(--muted)}
 .dani-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:18px;line-height:1.6}
-.hfn-under{margin:18px 0 6px;background:var(--bg);color:var(--ink2);border:1px dashed var(--line)}
+.hfn-under{margin:18px 0 0}
